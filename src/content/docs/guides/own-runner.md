@@ -1,13 +1,14 @@
 ---
-title: Run tasks on your own machine
-description: Link a machine with sprout runner so tasks on your repositories can run there.
+title: Use your own machine as a runner
+description: Link a machine with sprout runner so your dev spaces run there.
 sidebar:
   order: 3
 ---
 
-On paid plans you can link a machine of your own as a **runner**. Tasks on your
-own repositories then run there when it's online, instead of on our machines.
-Read [Runners](/concepts/runners/) for which tasks can use it.
+On paid plans you can link a machine of your own as a **runner**. It hosts your
+dev spaces: the machine the Developer workspace and its agent work on. Tasks
+always run on our machines. Read [Runners](/concepts/runners/) for what a
+runner does.
 
 ## 1. Install the Sprout CLI
 
@@ -50,20 +51,22 @@ Useful options:
 sprout runner start
 ```
 
-The runner runs in the foreground and reports in every 30 seconds. Check it
-any time with:
+The runner runs in the foreground and reports in every 30 seconds. To start it
+at login instead (launchd on macOS, systemd on Linux), run
+`sprout runner install`. Check it any time with:
 
 ```sh
 sprout runner status
 ```
 
 It also appears under **Account settings → Runners**, as online, busy or
-offline.
+offline. Under **Where dev spaces run** on that page, choose **My runner** so
+new dev spaces start on it.
 
 ## Choose how work is isolated
 
 ```sh
-sprout runner mode container    # default: a hardened container per workspace
+sprout runner mode container    # default: a hardened container per dev space
 sprout runner mode native       # your toolchains, under the OS sandbox
 sprout runner mode bare-metal   # your toolchains, no sandbox
 ```

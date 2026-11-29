@@ -10,8 +10,7 @@ it's done. Everything Sprout builds, it builds as tasks.
 
 ## Where tasks run
 
-Tasks run on machines — ours, or [your own](/guides/own-runner/) — each in its
-own isolated workspace. They don't depend on your browser: close the tab and the
+Tasks run on our machines, each in its own isolated workspace. They don't depend on your browser: close the tab and the
 work carries on.
 
 A task works on the project's repository **as it is on its remote**. If you work

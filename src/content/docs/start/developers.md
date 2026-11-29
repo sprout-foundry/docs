@@ -49,7 +49,7 @@ other MCP client; your tool can then list projects, add tasks, wait for them
 and read their results and diffs. See
 [Connect your coding agent](/guides/connect-your-agent/).
 
-## 6. Run tasks on your own machine (Lite and up)
+## 6. Use your own machine as a runner (Lite and up)
 
-Link a machine with `sprout runner` and tasks can run there instead of on ours.
-See [Run tasks on your own machine](/guides/own-runner/).
+Link a machine with `sprout runner` and your dev spaces can run there instead
+of on ours. See [Use your own machine as a runner](/guides/own-runner/).
