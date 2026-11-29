@@ -60,8 +60,9 @@ sprout runner status
 ```
 
 It also appears under **Account settings → Runners**, as online, busy or
-offline. Under **Where dev spaces run** on that page, choose **My runner** so
-new dev spaces start on it.
+offline. **Where dev spaces run** on that page decides where a new dev space
+starts: **My runner when it's online** (the default), **Platform machines**,
+or **Only my runner**.
 
 ## Choose how work is isolated
 

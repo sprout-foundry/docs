@@ -15,7 +15,9 @@ Tasks always run on our machines, each in its own isolated workspace.
 ## Where a dev space runs
 
 Under **Account settings → Runners**, **Where dev spaces run** decides where a
-new dev space starts: on our machines, or on your runner. A runner of your own
+new dev space starts: **My runner when it's online** (the default; our
+machines otherwise), **Platform machines**, or **Only my runner** (with no
+runner online, a new dev space can't start). A runner of your own
 can't reach the git server where **projects Sprout hosts** live, so keep those
 on our machines.
 
