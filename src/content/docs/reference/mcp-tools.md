@@ -256,8 +256,9 @@ Post a comment on a pull request or issue (`number`, `body`; GitLab: merge
 requests only); re-run the failed checks on a branch, commit or pull request
 (GitHub Actions only; it can spend your CI minutes); or merge a pull request
 (`number`, `head_sha` from `git_request` so a newer push is never merged unseen,
-`method`). Each acts outside Sprout, so your MCP client asks you to approve
-every call. **Scope:** `tasks:write`.
+`method`). Each acts outside Sprout, so each is marked to need your approval
+on every call; an MCP client that supports the mark asks you each time.
+**Scope:** `tasks:write`.
 
 ## Reporting a problem
 
