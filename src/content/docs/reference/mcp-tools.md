@@ -13,8 +13,41 @@ named by its id, its name, or its repository URL (from `list_projects`).
 
 ### `list_projects`
 
-The account's projects: id, name, repository URL, and whether its workspace is
+The account's projects: id, name, repository URL, and whether its dev space is
 running. **Scope:** `projects:read`. **Inputs:** none.
+
+### `list_repos`
+
+The repositories on your connected git hosts (GitHub, GitLab, …) and Sprout's
+own, newest push first: name, repository URL, and the dev space id when there
+is one. A repository is a project whether or not it has a dev space: tasks can
+go on it by its URL or owner/name. **Scope:** `projects:read`. **Inputs:**
+`query` (only repositories whose name contains it).
+
+## Workspaces
+
+### `list_workspaces`
+
+Your workspaces (several projects worked on together, with one board across
+them): each one's id, name, brief and projects, and whether it is shared with
+your team. It also says whether your plan lets you make or change one.
+**Scope:** `projects:read`. **Inputs:** none.
+
+### `save_workspace`
+
+Make a workspace, or change one: its name, its brief, and which projects it
+holds (at most 20). A project is any of your projects or a repository on your
+connected git hosts; a repository becomes a project when it is added.
+**Scope:** `tasks:write`.
+
+| Input | Description |
+|---|---|
+| `workspace` | The workspace to change (its id or name); leave it out to make a new one. |
+| `name` | The name (needed to make one). |
+| `brief` | What the product is and how the projects fit together (`""` clears it). |
+| `add_projects` | Projects to add. |
+| `remove_projects` | Projects to take out; their cards and runs stay. |
+| `team` | Only when making one: share it with your team (you must be its owner or an admin). It cannot be changed afterwards. |
 
 ## Adding work
 
@@ -76,7 +109,33 @@ finished here, so check the returned states for `needs_input` before assuming
 the work is done. **Scope:** `tasks:read`. **Inputs:** `task_ids` (required,
 1–50); `timeout_seconds` (1–55, default 55).
 
+### `list_open_cards`
+
+Your cards that are not finished, on every project: each card's id, title,
+project, kind and state. **Scope:** `tasks:read`. **Inputs:** none.
+
 ## Steering work
+
+### `steer_task`
+
+Tell a running task something while it works: its agent reads the message at
+its next step, as if you had said it. Use it to correct course, not to start
+new work. A message the run does not read before it ends goes to the step's
+next run. **Scope:** `tasks:write`. **Inputs:** `task_id` (required), `message`
+(required; at most 8 KB).
+
+### `retract_task_steer`
+
+Take back a message sent with `steer_task` that the run has not read yet.
+**Scope:** `tasks:write`. **Inputs:** `task_id` (required), `steer_id`
+(required; from `steer_task`).
+
+### `dismiss_task`
+
+Clear a step that needs you (it failed, stopped or ran out of time) from the
+board once it is dealt with. Nothing is deleted, a later retry brings it back,
+and the project's queue no longer waits on it. **Scope:** `tasks:write`.
+**Inputs:** `task_id` (required; the step's latest run).
 
 ### `cancel_task`
 
@@ -128,6 +187,77 @@ call is refused. `0` removes the budget. **Scope:** `tasks:write`. **Inputs:**
 For a project on GitHub, GitLab or Codeberg, open the pull request (or merge
 request) for a finished task's changes. **Scope:** `tasks:write`. **Inputs:**
 `task_id` (required).
+
+## Project settings
+
+These change what every later task on the project does, so an agent should
+change them only when you asked or agreed, and say what changed.
+
+### `get_project_needs`
+
+A project's needs: the services a run starts, the setup steps before it, the
+checks that verify it, the network hosts it may reach and its resources, each
+with where it came from (a repository file, a person, or an agent).
+**Scope:** `tasks:read`. **Inputs:** `project` (required; its id, name, repository URL, or a repository from `list_repos`).
+
+### `set_project_needs`
+
+Change a project's needs. Each part sent replaces that part; a part left out
+keeps its values. Raising the time limit, adding a network host or opening a
+locked project is refused unless `confirmed_by_user` is true.
+**Scope:** `tasks:write`. **Inputs:** `project` (required; its id, name, repository URL, or a repository from `list_repos`); `services`, `setup`,
+`checks`, `network`, `network_mode` (`open` or `locked`), `resources`
+(`time_limit_minutes`), `confirmed_by_user`.
+
+### `get_project_agent`
+
+A project's own additions to its tasks' agent: instructions added to every
+task's prompt, skills the agent can load, MCP servers its tasks may use, the
+model its tasks run on (empty is Auto) and the reasoning setting per model.
+The repository's `AGENTS.md` and `.sprout/skills` are read from the checkout
+as well. **Scope:** `tasks:read`. **Inputs:** `project` (required; its id, name, repository URL, or a repository from `list_repos`).
+
+### `set_project_agent`
+
+Change those additions. `instructions` (up to 8 KB) and `skills` (up to 8)
+replace what is stored when sent, so read `get_project_agent` first. Refused
+without `confirmed_by_user: true`. **Scope:** `tasks:write`. **Inputs:**
+`project` (required; its id, name, repository URL, or a repository from `list_repos`); `confirmed_by_user` (required); `instructions`, `skills`,
+`mcp_servers`, `model`, `reasoning`, `no_subagents`.
+
+## Git host
+
+Reads and actions on the project's git host (GitHub, GitLab, Forgejo), as you.
+GitLab and Forgejo answer the combined check state, the lists and a request's
+mergeability, and say what they do not give.
+
+### `git_requests` and `git_request`
+
+The project's pull (merge) requests, newest first (`state`: which to list,
+default open); or one of them (`number`) with its state, branches, whether it
+can be merged and why not, its reviews, its diff comments and its
+conversation. **Scope:** `projects:read`.
+
+### `git_checks` and `git_check_log`
+
+A branch's, commit's or pull request's checks (give `ref` or `number`): the
+combined state, which failed, and each check with its outcome and link; or the
+failing part of their logs, ending at the failure, with secrets taken out
+(`check`: only that one). **Scope:** `projects:read`.
+
+### `git_issues` and `git_issue`
+
+The project's issues (`state`, default open), or one issue (`number`) with its
+description and comments. **Scope:** `projects:read`.
+
+### `git_comment`, `git_rerun_checks` and `git_merge`
+
+Post a comment on a pull request or issue (`number`, `body`; GitLab: merge
+requests only); re-run the failed checks on a branch, commit or pull request
+(GitHub Actions only; it can spend your CI minutes); or merge a pull request
+(`number`, `head_sha` from `git_request` so a newer push is never merged unseen,
+`method`). Each acts outside Sprout, so your MCP client asks you to approve
+every call. **Scope:** `tasks:write`.
 
 ## Reporting a problem
 
