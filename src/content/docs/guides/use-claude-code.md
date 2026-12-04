@@ -19,12 +19,16 @@ has a dev space.
 ## 1. Install Claude Code and sign in
 
 Open your project, choose **⋯ → Work in the code**, and open the terminal
-(**Toggle Terminal** in the command palette). Then:
+(**Toggle Terminal** in the command palette). Then install Claude Code with
+Anthropic's installer and start it:
 
 ```sh
-npm i -g @anthropic-ai/claude-code
+curl -fsSL https://claude.ai/install.sh | bash
 claude
 ```
+
+The same steps, with a button that copies the install command, are in your
+project's **Settings → Agent** once you choose Claude Code there.
 
 In Claude Code, run `/login` and sign in with your Claude account: open the
 link it prints in your browser, approve, and paste the code back if it asks
@@ -48,6 +52,9 @@ for it."*
 ## 2. Let Claude Code work your board
 
 In your project's **Settings → Agent**, choose **Claude Code** and **Save**.
+The model, reasoning, subagent, skill and MCP server settings are Sprout's, so
+they are hidden while Claude Code is chosen, and kept for when you switch
+back.
 
 ![The project's Agent settings with Claude Code chosen](../../../assets/guides/claude-code-project-agent.png)
 
@@ -68,8 +75,7 @@ A Claude Code task has less on its card than a Sprout task: it shows Claude
 Code's final answer rather than a live timeline, it can't stop to ask you a
 question, and you can't steer it while it runs. Your project's
 **Instructions** are passed to Claude Code with each task; Claude Code also
-reads the repository's `CLAUDE.md`. The model, reasoning, subagent and skill
-settings are Sprout's and don't apply to it.
+reads the repository's `CLAUDE.md`.
 
 ## 3. Use it across a workspace
 

@@ -1,6 +1,6 @@
 ---
 title: Use your own model keys
-description: Run your tasks, Sprout and the Developer workspace on your own provider keys; calls made with them use no credits.
+description: Run your tasks, Sprout and the Code space on your own provider keys; calls made with them use no credits.
 sidebar:
   order: 2
 ---
@@ -11,7 +11,7 @@ Model calls made with your key go to the provider **on your account**, and use
 
 ## Add a key
 
-1. Open **Account settings → Keys & providers**.
+1. Open **Account settings → Models**.
 2. Choose the provider and paste your key.
 
 The providers you can choose are listed on that page.
@@ -27,8 +27,11 @@ is never moved to Sprout Foundry's models.
 One check always runs on Sprout Foundry's models: the check of a project's
 files before they go online.
 
-The **Developer workspace** uses the model chosen in its own settings, and its
-code completion follows that choice.
+The **Code** space's agent and its code completion are set apart from these
+two choices: they run on Sprout Foundry's models until you send them to your
+key. To do that, open your key on the same page, test it, and choose
+**Use for all**: its model is then used for your tasks, Sprout and
+the Code space.
 
 ## Sprout Foundry's models
 
