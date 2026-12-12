@@ -39,7 +39,6 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
         run: |
           set -e
-          echo "token present: $([ -n "$NODE_AUTH_TOKEN" ] && echo yes || echo no), length: \${#NODE_AUTH_TOKEN}"
           npm ci
           npm run build
 
