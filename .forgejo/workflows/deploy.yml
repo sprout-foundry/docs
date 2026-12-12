@@ -1,0 +1,55 @@
+# Builds the docs and deploys them as a Cloudflare static-assets Worker
+# (wrangler.jsonc) — the .forgejo copy of .github/workflows/deploy.yml: the
+# git host ignores .github once .forgejo exists, GitHub ignores .forgejo, so
+# the two run side by side until the source of truth moves.
+#
+# The jobs run in host mode on a single-use fleet VM. The runner image ships
+# node 24 and its npm rides the guest's own package proxy, so there is no
+# setup-node step; the @sprout-foundry/design scope comes from GitHub
+# Packages and needs NODE_AUTH_TOKEN (a repository secret, packages:read).
+#
+# The deploy needs CLOUDFLARE_API_TOKEN ("Workers Scripts: Edit") and
+# CLOUDFLARE_ACCOUNT_ID as repository secrets. Until they are set, the step
+# says so and skips: the build runs on every push, the live docs are only
+# changed once the secrets exist.
+
+name: deploy
+
+on:
+  push:
+    branches: ['**']
+
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: true
+
+env:
+  SITE_URL: https://docs.sproutfoundry.com
+  MARKETING_URL: https://www.sproutfoundry.com
+  CF_WORKER_NAME: sproutfoundry-docs
+
+jobs:
+  deploy:
+    runs-on: fleet
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
+        run: |
+          set -e
+          npm ci
+          npm run build
+
+      - name: Deploy to Cloudflare
+        if: github.ref_name == 'main'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID are not set on this git host yet — the build ran, the deploy is skipped."
+            exit 0
+          fi
+          npx -y wrangler@4.147.0 deploy --name="$CF_WORKER_NAME"
