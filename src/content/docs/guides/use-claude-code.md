@@ -71,9 +71,9 @@ space:
   checks, and the change goes where your project's finished work goes, as it
   does with Sprout.
 
-A Claude Code task has less on its card than a Sprout task: it shows Claude
-Code's final answer rather than a live timeline, it can't stop to ask you a
-question, and you can't steer it while it runs. Your project's
+While it runs, the card shows what Claude Code is doing: what it says and
+each tool it uses. It has less than a Sprout task otherwise: it can't stop to
+ask you a question, and you can't steer it while it runs. Your project's
 **Instructions** are passed to Claude Code with each task; Claude Code also
 reads the repository's `CLAUDE.md`.
 
