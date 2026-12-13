@@ -23,7 +23,6 @@ The docs follow [Diátaxis](https://diataxis.fr):
 ## Running locally
 
 ```sh
-export NODE_AUTH_TOKEN=$(gh auth token)   # @sprout-foundry/* packages come from GitHub Packages
 npm ci
 cp .env.example .env                      # SITE_URL, MARKETING_URL
 npm run dev

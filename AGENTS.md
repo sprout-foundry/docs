@@ -24,7 +24,7 @@ tokens or unreleased plans.
 
 ## Build
 
-`npm ci` needs `NODE_AUTH_TOKEN` (GitHub Packages). The lockfile is generated on
+The lockfile is generated on
 Linux so CI's `npm ci` accepts it; if you add a dependency on macOS, regenerate
 it in a `node:24` container (`npm install --package-lock-only`).
 

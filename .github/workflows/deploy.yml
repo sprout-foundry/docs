@@ -26,9 +26,6 @@ concurrency:
 
 permissions:
   contents: read
-  # @sprout-foundry/design (the shared tokens and brand theme) comes from
-  # GitHub Packages, which needs a token even to read.
-  packages: read
 
 jobs:
   deploy:
@@ -46,7 +43,6 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           MARKETING_URL: ${{ vars.MARKETING_URL }}
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           for v in SITE_URL MARKETING_URL; do
             if [ -z "${!v}" ]; then echo "::error::environment variable $v is not set"; exit 1; fi

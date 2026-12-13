@@ -5,8 +5,7 @@
 #
 # The jobs run in host mode on a single-use fleet VM. The runner image ships
 # node 24 and its npm rides the guest's own package proxy, so there is no
-# setup-node step; the @sprout-foundry/design scope comes from GitHub
-# Packages and needs NODE_AUTH_TOKEN (a repository secret, packages:read).
+# setup-node step.
 #
 # The deploy needs CLOUDFLARE_API_TOKEN ("Workers Scripts: Edit") and
 # CLOUDFLARE_ACCOUNT_ID as repository secrets. Until they are set, the step
@@ -35,8 +34,6 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
         run: |
           set -e
           npm ci
